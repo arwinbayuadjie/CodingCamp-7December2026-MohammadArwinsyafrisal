@@ -1,0 +1,294 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Scaffold project structure and HTML skeleton": [
+      {
+        "executionId": "71189e94-12b7-4e24-bb79-e1c18a7f3ce8",
+        "chatSessionId": "sess_d7f92af4-bdd6-4aac-95df-37cd40b5c63d",
+        "timestamp": 1796975082173
+      },
+      {
+        "executionId": "71189e94-12b7-4e24-bb79-e1c18a7f3ce8",
+        "chatSessionId": "sess_d7f92af4-bdd6-4aac-95df-37cd40b5c63d",
+        "timestamp": 1796975090955
+      },
+      {
+        "executionId": "71189e94-12b7-4e24-bb79-e1c18a7f3ce8",
+        "chatSessionId": "sess_d7f92af4-bdd6-4aac-95df-37cd40b5c63d",
+        "timestamp": 1796975284981
+      }
+    ],
+    "2. Implement CSS theme variables and base styles": [
+      {
+        "executionId": "71189e94-12b7-4e24-bb79-e1c18a7f3ce8",
+        "chatSessionId": "sess_d7f92af4-bdd6-4aac-95df-37cd40b5c63d",
+        "timestamp": 1796975082833
+      },
+      {
+        "executionId": "71189e94-12b7-4e24-bb79-e1c18a7f3ce8",
+        "chatSessionId": "sess_d7f92af4-bdd6-4aac-95df-37cd40b5c63d",
+        "timestamp": 1796975291898
+      },
+      {
+        "executionId": "71189e94-12b7-4e24-bb79-e1c18a7f3ce8",
+        "chatSessionId": "sess_d7f92af4-bdd6-4aac-95df-37cd40b5c63d",
+        "timestamp": 1796975323238
+      }
+    ],
+    "6. Checkpoint — Ensure all tests pass": [
+      {
+        "executionId": "71189e94-12b7-4e24-bb79-e1c18a7f3ce8",
+        "chatSessionId": "sess_d7f92af4-bdd6-4aac-95df-37cd40b5c63d",
+        "timestamp": 1796975083179
+      },
+      {
+        "executionId": "71189e94-12b7-4e24-bb79-e1c18a7f3ce8",
+        "chatSessionId": "sess_d7f92af4-bdd6-4aac-95df-37cd40b5c63d",
+        "timestamp": 1796975330756
+      },
+      {
+        "executionId": "71189e94-12b7-4e24-bb79-e1c18a7f3ce8",
+        "chatSessionId": "sess_d7f92af4-bdd6-4aac-95df-37cd40b5c63d",
+        "timestamp": 1796975427007
+      }
+    ],
+    "9. Implement the Budget module (`updateBudget` / `getBudget`)": [
+      {
+        "executionId": "71189e94-12b7-4e24-bb79-e1c18a7f3ce8",
+        "chatSessionId": "sess_d7f92af4-bdd6-4aac-95df-37cd40b5c63d",
+        "timestamp": 1796975083600
+      },
+      {
+        "executionId": "71189e94-12b7-4e24-bb79-e1c18a7f3ce8",
+        "chatSessionId": "sess_d7f92af4-bdd6-4aac-95df-37cd40b5c63d",
+        "timestamp": 1796975474851
+      },
+      {
+        "executionId": "71189e94-12b7-4e24-bb79-e1c18a7f3ce8",
+        "chatSessionId": "sess_d7f92af4-bdd6-4aac-95df-37cd40b5c63d",
+        "timestamp": 1796975542661
+      }
+    ],
+    "11. Implement the Chart module (`renderChart`)": [
+      {
+        "executionId": "71189e94-12b7-4e24-bb79-e1c18a7f3ce8",
+        "chatSessionId": "sess_d7f92af4-bdd6-4aac-95df-37cd40b5c63d",
+        "timestamp": 1796975083957
+      },
+      {
+        "executionId": "71189e94-12b7-4e24-bb79-e1c18a7f3ce8",
+        "chatSessionId": "sess_d7f92af4-bdd6-4aac-95df-37cd40b5c63d",
+        "timestamp": 1796975553189
+      },
+      {
+        "executionId": "71189e94-12b7-4e24-bb79-e1c18a7f3ce8",
+        "chatSessionId": "sess_d7f92af4-bdd6-4aac-95df-37cd40b5c63d",
+        "timestamp": 1796975993594
+      }
+    ],
+    "13. Checkpoint — Ensure all tests pass": [
+      {
+        "executionId": "71189e94-12b7-4e24-bb79-e1c18a7f3ce8",
+        "chatSessionId": "sess_d7f92af4-bdd6-4aac-95df-37cd40b5c63d",
+        "timestamp": 1796975084193
+      },
+      {
+        "executionId": "71189e94-12b7-4e24-bb79-e1c18a7f3ce8",
+        "chatSessionId": "sess_d7f92af4-bdd6-4aac-95df-37cd40b5c63d",
+        "timestamp": 1796976164484
+      },
+      {
+        "executionId": "71189e94-12b7-4e24-bb79-e1c18a7f3ce8",
+        "chatSessionId": "sess_d7f92af4-bdd6-4aac-95df-37cd40b5c63d",
+        "timestamp": 1796977203088
+      }
+    ],
+    "14. Implement `initializeApp` and wire all event listeners": [
+      {
+        "executionId": "71189e94-12b7-4e24-bb79-e1c18a7f3ce8",
+        "chatSessionId": "sess_d7f92af4-bdd6-4aac-95df-37cd40b5c63d",
+        "timestamp": 1796975084448
+      },
+      {
+        "executionId": "71189e94-12b7-4e24-bb79-e1c18a7f3ce8",
+        "chatSessionId": "sess_d7f92af4-bdd6-4aac-95df-37cd40b5c63d",
+        "timestamp": 1796977208283
+      },
+      {
+        "executionId": "71189e94-12b7-4e24-bb79-e1c18a7f3ce8",
+        "chatSessionId": "sess_d7f92af4-bdd6-4aac-95df-37cd40b5c63d",
+        "timestamp": 1796977426535
+      }
+    ],
+    "15. Implement inline form error display and form-reset behavior": [
+      {
+        "executionId": "71189e94-12b7-4e24-bb79-e1c18a7f3ce8",
+        "chatSessionId": "sess_d7f92af4-bdd6-4aac-95df-37cd40b5c63d",
+        "timestamp": 1796975084657
+      },
+      {
+        "executionId": "71189e94-12b7-4e24-bb79-e1c18a7f3ce8",
+        "chatSessionId": "sess_d7f92af4-bdd6-4aac-95df-37cd40b5c63d",
+        "timestamp": 1796977431047
+      },
+      {
+        "executionId": "71189e94-12b7-4e24-bb79-e1c18a7f3ce8",
+        "chatSessionId": "sess_d7f92af4-bdd6-4aac-95df-37cd40b5c63d",
+        "timestamp": 1796977527689
+      }
+    ],
+    "16. Apply security constraints throughout the codebase": [
+      {
+        "executionId": "71189e94-12b7-4e24-bb79-e1c18a7f3ce8",
+        "chatSessionId": "sess_d7f92af4-bdd6-4aac-95df-37cd40b5c63d",
+        "timestamp": 1796975084831
+      },
+      {
+        "executionId": "71189e94-12b7-4e24-bb79-e1c18a7f3ce8",
+        "chatSessionId": "sess_d7f92af4-bdd6-4aac-95df-37cd40b5c63d",
+        "timestamp": 1796977435363
+      },
+      {
+        "executionId": "71189e94-12b7-4e24-bb79-e1c18a7f3ce8",
+        "chatSessionId": "sess_d7f92af4-bdd6-4aac-95df-37cd40b5c63d",
+        "timestamp": 1796977533470
+      }
+    ],
+    "17. Final checkpoint — Ensure all tests pass": [
+      {
+        "executionId": "71189e94-12b7-4e24-bb79-e1c18a7f3ce8",
+        "chatSessionId": "sess_d7f92af4-bdd6-4aac-95df-37cd40b5c63d",
+        "timestamp": 1796975085013
+      },
+      {
+        "executionId": "71189e94-12b7-4e24-bb79-e1c18a7f3ce8",
+        "chatSessionId": "sess_d7f92af4-bdd6-4aac-95df-37cd40b5c63d",
+        "timestamp": 1796977537304
+      },
+      {
+        "executionId": "71189e94-12b7-4e24-bb79-e1c18a7f3ce8",
+        "chatSessionId": "sess_d7f92af4-bdd6-4aac-95df-37cd40b5c63d",
+        "timestamp": 1796977833239
+      }
+    ],
+    "3. Implement the Storage module (`loadData` / `saveData`)": [
+      {
+        "executionId": "71189e94-12b7-4e24-bb79-e1c18a7f3ce8",
+        "chatSessionId": "sess_d7f92af4-bdd6-4aac-95df-37cd40b5c63d",
+        "timestamp": 1796975440666
+      },
+      {
+        "executionId": "71189e94-12b7-4e24-bb79-e1c18a7f3ce8",
+        "chatSessionId": "sess_d7f92af4-bdd6-4aac-95df-37cd40b5c63d",
+        "timestamp": 1796975471143
+      },
+      {
+        "executionId": "71189e94-12b7-4e24-bb79-e1c18a7f3ce8",
+        "chatSessionId": "sess_d7f92af4-bdd6-4aac-95df-37cd40b5c63d",
+        "timestamp": 1796975539670
+      }
+    ],
+    "4. Implement the Validation module (`validateExpenseForm` / `sanitizeInput`)": [
+      {
+        "executionId": "71189e94-12b7-4e24-bb79-e1c18a7f3ce8",
+        "chatSessionId": "sess_d7f92af4-bdd6-4aac-95df-37cd40b5c63d",
+        "timestamp": 1796975443671
+      },
+      {
+        "executionId": "71189e94-12b7-4e24-bb79-e1c18a7f3ce8",
+        "chatSessionId": "sess_d7f92af4-bdd6-4aac-95df-37cd40b5c63d",
+        "timestamp": 1796975546481
+      },
+      {
+        "executionId": "71189e94-12b7-4e24-bb79-e1c18a7f3ce8",
+        "chatSessionId": "sess_d7f92af4-bdd6-4aac-95df-37cd40b5c63d",
+        "timestamp": 1796975986841
+      }
+    ],
+    "5. Implement the Transaction module (`addTransaction` / `deleteTransaction`)": [
+      {
+        "executionId": "71189e94-12b7-4e24-bb79-e1c18a7f3ce8",
+        "chatSessionId": "sess_d7f92af4-bdd6-4aac-95df-37cd40b5c63d",
+        "timestamp": 1796975446955
+      },
+      {
+        "executionId": "71189e94-12b7-4e24-bb79-e1c18a7f3ce8",
+        "chatSessionId": "sess_d7f92af4-bdd6-4aac-95df-37cd40b5c63d",
+        "timestamp": 1796975549995
+      },
+      {
+        "executionId": "71189e94-12b7-4e24-bb79-e1c18a7f3ce8",
+        "chatSessionId": "sess_d7f92af4-bdd6-4aac-95df-37cd40b5c63d",
+        "timestamp": 1796975990195
+      }
+    ],
+    "7. Implement the Category module (`addCategory` / `deleteCategory`)": [
+      {
+        "executionId": "71189e94-12b7-4e24-bb79-e1c18a7f3ce8",
+        "chatSessionId": "sess_d7f92af4-bdd6-4aac-95df-37cd40b5c63d",
+        "timestamp": 1796975450130
+      },
+      {
+        "executionId": "71189e94-12b7-4e24-bb79-e1c18a7f3ce8",
+        "chatSessionId": "sess_d7f92af4-bdd6-4aac-95df-37cd40b5c63d",
+        "timestamp": 1796975997485
+      },
+      {
+        "executionId": "71189e94-12b7-4e24-bb79-e1c18a7f3ce8",
+        "chatSessionId": "sess_d7f92af4-bdd6-4aac-95df-37cd40b5c63d",
+        "timestamp": 1796976148968
+      }
+    ],
+    "8. Implement the Calculation module (`calculateMonthlySummary` / `filterTransactionsByMonth` / `formatCurrency`)": [
+      {
+        "executionId": "71189e94-12b7-4e24-bb79-e1c18a7f3ce8",
+        "chatSessionId": "sess_d7f92af4-bdd6-4aac-95df-37cd40b5c63d",
+        "timestamp": 1796975453214
+      },
+      {
+        "executionId": "71189e94-12b7-4e24-bb79-e1c18a7f3ce8",
+        "chatSessionId": "sess_d7f92af4-bdd6-4aac-95df-37cd40b5c63d",
+        "timestamp": 1796976002156
+      },
+      {
+        "executionId": "71189e94-12b7-4e24-bb79-e1c18a7f3ce8",
+        "chatSessionId": "sess_d7f92af4-bdd6-4aac-95df-37cd40b5c63d",
+        "timestamp": 1796976152410
+      }
+    ],
+    "10. Implement the UI rendering module (`updateDashboard` / `renderTransactions` / financial card warning logic)": [
+      {
+        "executionId": "71189e94-12b7-4e24-bb79-e1c18a7f3ce8",
+        "chatSessionId": "sess_d7f92af4-bdd6-4aac-95df-37cd40b5c63d",
+        "timestamp": 1796975456231
+      },
+      {
+        "executionId": "71189e94-12b7-4e24-bb79-e1c18a7f3ce8",
+        "chatSessionId": "sess_d7f92af4-bdd6-4aac-95df-37cd40b5c63d",
+        "timestamp": 1796976161344
+      },
+      {
+        "executionId": "71189e94-12b7-4e24-bb79-e1c18a7f3ce8",
+        "chatSessionId": "sess_d7f92af4-bdd6-4aac-95df-37cd40b5c63d",
+        "timestamp": 1796976896626
+      }
+    ],
+    "12. Implement the Theme module (`toggleTheme`) and persistence": [
+      {
+        "executionId": "71189e94-12b7-4e24-bb79-e1c18a7f3ce8",
+        "chatSessionId": "sess_d7f92af4-bdd6-4aac-95df-37cd40b5c63d",
+        "timestamp": 1796975459938
+      },
+      {
+        "executionId": "71189e94-12b7-4e24-bb79-e1c18a7f3ce8",
+        "chatSessionId": "sess_d7f92af4-bdd6-4aac-95df-37cd40b5c63d",
+        "timestamp": 1796976005726
+      },
+      {
+        "executionId": "71189e94-12b7-4e24-bb79-e1c18a7f3ce8",
+        "chatSessionId": "sess_d7f92af4-bdd6-4aac-95df-37cd40b5c63d",
+        "timestamp": 1796976156456
+      }
+    ]
+  }
+}

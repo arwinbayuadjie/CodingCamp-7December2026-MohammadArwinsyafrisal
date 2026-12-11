@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Expense &amp; Budget Tracker</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+  <!-- Custom styles -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="min-h-screen transition-colors duration-300">
+
+  <!-- ============================================================
+       DASHBOARD HEADER
+       ============================================================ -->
+  <header id="app-header" class="sticky top-0 z-10 px-4 py-3 shadow-md">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-2">
+
+      <h1 class="text-lg font-bold tracking-tight">💰 Expense Tracker</h1>
+
+      <!-- Month navigation -->
+      <div class="flex items-center gap-2">
+        <button
+          id="btn-prev-month"
+          aria-label="Previous month"
+          class="p-1.5 rounded-lg transition-colors hover:opacity-80 focus:outline-none focus:ring-2 focus:ring-offset-1"
+        >
+          &#8592;
+        </button>
+
+        <span id="current-month-display" class="text-sm font-semibold min-w-[130px] text-center">
+          <!-- e.g. "December 2026" — filled by JS -->
+        </span>
+
+        <button
+          id="btn-next-month"
+          aria-label="Next month"
+          class="p-1.5 rounded-lg transition-colors hover:opacity-80 focus:outline-none focus:ring-2 focus:ring-offset-1"
+        >
+          &#8594;
+        </button>
+      </div>
+
+      <!-- Theme toggle -->
+      <button
+        id="btn-theme-toggle"
+        aria-label="Toggle dark/light mode"
+        class="p-1.5 rounded-lg transition-colors hover:opacity-80 focus:outline-none focus:ring-2 focus:ring-offset-1"
+      >
+        <span id="theme-icon">🌙</span>
+      </button>
+
+    </div>
+  </header>
+
+  <!-- ============================================================
+       MAIN CONTENT
+       ============================================================ -->
+  <main class="max-w-5xl mx-auto px-4 py-6 space-y-6">
+
+    <!-- ----------------------------------------------------------
+         FINANCIAL OVERVIEW CARDS (3 slots)
+         ---------------------------------------------------------- -->
+    <section id="financial-overview" aria-label="Financial overview" class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+
+      <!-- Card 1: Total Monthly Budget -->
+      <div id="card-total-budget" class="overview-card rounded-xl p-4 shadow-sm">
+        <p class="text-xs font-medium uppercase tracking-wider card-label">Total Budget</p>
+        <p id="display-total-budget" class="text-2xl font-bold mt-1">Rp 0</p>
+        <p id="budget-prompt" class="text-xs mt-1 opacity-70 hidden">Set a budget below ↓</p>
+      </div>
+
+      <!-- Card 2: Total Expenses -->
+      <div id="card-total-expenses" class="overview-card rounded-xl p-4 shadow-sm">
+        <p class="text-xs font-medium uppercase tracking-wider card-label">Total Expenses</p>
+        <p id="display-total-expenses" class="text-2xl font-bold mt-1">Rp 0</p>
+      </div>
+
+      <!-- Card 3: Remaining Balance -->
+      <div id="card-remaining-balance" class="overview-card rounded-xl p-4 shadow-sm">
+        <p class="text-xs font-medium uppercase tracking-wider card-label">Remaining Balance</p>
+        <p id="display-remaining-balance" class="text-2xl font-bold mt-1">Rp 0</p>
+        <!-- Utilization warning indicator -->
+        <p id="utilization-warning" class="text-xs font-semibold mt-1 hidden" role="alert" aria-live="polite">
+          ⚠️ Over 80% of budget used
+        </p>
+      </div>
+
+    </section>
+
+    <!-- ----------------------------------------------------------
+         EXPENSE FORM
+         ---------------------------------------------------------- -->
+    <section id="expense-form-section" aria-label="Add new expense">
+      <h2 class="text-base font-semibold mb-3">Add Expense</h2>
+
+      <form id="expense-form" novalidate class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+
+        <!-- Item name -->
+        <div class="flex flex-col gap-1">
+          <label for="input-expense-name" class="text-sm font-medium">Item Name</label>
+          <input
+            type="text"
+            id="input-expense-name"
+            name="name"
+            placeholder="e.g. Grocery shopping"
+            autocomplete="off"
+            class="form-input rounded-lg px-3 py-2 text-sm border focus:outline-none focus:ring-2"
+          />
+          <span
+            id="error-expense-name"
+            class="text-xs text-red-500 hidden"
+            role="alert"
+            aria-live="polite"
+          ></span>
+        </div>
+
+        <!-- Amount -->
+        <div class="flex flex-col gap-1">
+          <label for="input-expense-amount" class="text-sm font-medium">Amount (IDR)</label>
+          <input
+            type="number"
+            id="input-expense-amount"
+            name="amount"
+            placeholder="e.g. 150000"
+            min="1"
+            class="form-input rounded-lg px-3 py-2 text-sm border focus:outline-none focus:ring-2"
+          />
+          <span
+            id="error-expense-amount"
+            class="text-xs text-red-500 hidden"
+            role="alert"
+            aria-live="polite"
+          ></span>
+        </div>
+
+        <!-- Category -->
+        <div class="flex flex-col gap-1">
+          <label for="select-expense-category" class="text-sm font-medium">Category</label>
+          <select
+            id="select-expense-category"
+            name="category"
+            class="form-input rounded-lg px-3 py-2 text-sm border focus:outline-none focus:ring-2"
+          >
+            <option value="">— Select category —</option>
+            <!-- Populated by JS -->
+          </select>
+          <span
+            id="error-expense-category"
+            class="text-xs text-red-500 hidden"
+            role="alert"
+            aria-live="polite"
+          ></span>
+        </div>
+
+        <!-- Date -->
+        <div class="flex flex-col gap-1">
+          <label for="input-expense-date" class="text-sm font-medium">Date</label>
+          <input
+            type="date"
+            id="input-expense-date"
+            name="date"
+            class="form-input rounded-lg px-3 py-2 text-sm border focus:outline-none focus:ring-2"
+          />
+          <span
+            id="error-expense-date"
+            class="text-xs text-red-500 hidden"
+            role="alert"
+            aria-live="polite"
+          ></span>
+        </div>
+
+        <!-- Submit button (spans both columns on larger screens) -->
+        <div class="sm:col-span-2">
+          <button
+            type="submit"
+            class="btn-primary w-full rounded-lg px-4 py-2 text-sm font-semibold transition-opacity hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-offset-1"
+          >
+            + Add Expense
+          </button>
+        </div>
+
+      </form>
+    </section>
+
+    <!-- ----------------------------------------------------------
+         TRANSACTION LIST
+         ---------------------------------------------------------- -->
+    <section id="transaction-section" aria-label="Transaction history">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <h2 class="text-base font-semibold">Transactions</h2>
+
+        <!-- Category filter -->
+        <div class="flex items-center gap-2">
+          <label for="select-category-filter" class="text-xs font-medium">Filter:</label>
+          <select
+            id="select-category-filter"
+            class="form-input rounded-lg px-2 py-1.5 text-xs border focus:outline-none focus:ring-2"
+          >
+            <option value="">All categories</option>
+            <!-- Populated by JS -->
+          </select>
+        </div>
+      </div>
+
+      <!-- Transaction list container -->
+      <div id="transaction-list" class="space-y-2">
+        <!-- Rows rendered by JS; empty-state shown when no transactions -->
+        <p id="transaction-empty-state" class="text-sm text-center py-8 opacity-60">
+          No transactions found for this month.
+        </p>
+      </div>
+    </section>
+
+    <!-- ----------------------------------------------------------
+         CHART
+         ---------------------------------------------------------- -->
+    <section id="chart-section" aria-label="Spending by category chart">
+      <h2 class="text-base font-semibold mb-3">Spending by Category</h2>
+
+      <!-- Empty state shown by JS when no transactions -->
+      <p id="chart-empty-state" class="text-sm text-center py-8 opacity-60 hidden">
+        No spending data for this month yet.
+      </p>
+
+      <!-- Canvas for Chart.js doughnut/pie chart -->
+      <div class="flex justify-center">
+        <canvas
+          id="spending-chart"
+          role="img"
+          aria-label="Doughnut chart showing spending by category"
+          class="max-w-xs w-full"
+        ></canvas>
+      </div>
+    </section>
+
+    <!-- ----------------------------------------------------------
+         MONTHLY SUMMARY
+         ---------------------------------------------------------- -->
+    <section id="summary-section" aria-label="Monthly summary">
+      <h2 class="text-base font-semibold mb-3">Monthly Summary</h2>
+
+      <div id="summary-content" class="overview-card rounded-xl p-4 shadow-sm space-y-2">
+        <div class="flex justify-between text-sm">
+          <span class="font-medium">Transaction count</span>
+          <span id="summary-transaction-count">0</span>
+        </div>
+        <div class="flex justify-between text-sm">
+          <span class="font-medium">Total expenses</span>
+          <span id="summary-total-expenses">Rp 0</span>
+        </div>
+        <div class="flex justify-between text-sm">
+          <span class="font-medium">Highest-spending category</span>
+          <span id="summary-highest-category">—</span>
+        </div>
+        <div class="flex justify-between text-sm">
+          <span class="font-medium">Budget utilization</span>
+          <span id="summary-utilization">0%</span>
+        </div>
+
+        <!-- Per-category breakdown -->
+        <details class="pt-2">
+          <summary class="text-xs font-semibold cursor-pointer select-none">Per-category breakdown</summary>
+          <ul id="summary-category-breakdown" class="mt-2 space-y-1 text-xs pl-2">
+            <!-- Populated by JS -->
+          </ul>
+        </details>
+
+        <!-- Empty state -->
+        <p id="summary-empty-state" class="text-xs opacity-60 hidden">No data for this month.</p>
+      </div>
+    </section>
+
+    <!-- ----------------------------------------------------------
+         CATEGORY MANAGEMENT
+         ---------------------------------------------------------- -->
+    <section id="category-section" aria-label="Category management">
+      <h2 class="text-base font-semibold mb-3">Manage Categories</h2>
+
+      <!-- Add category form -->
+      <div class="flex gap-2 mb-3">
+        <div class="flex flex-col gap-1 flex-1">
+          <input
+            type="text"
+            id="input-new-category"
+            placeholder="New category name"
+            autocomplete="off"
+            class="form-input rounded-lg px-3 py-2 text-sm border focus:outline-none focus:ring-2"
+          />
+          <span
+            id="error-category"
+            class="text-xs text-red-500 hidden"
+            role="alert"
+            aria-live="polite"
+          ></span>
+        </div>
+        <button
+          id="btn-add-category"
+          class="btn-primary rounded-lg px-4 py-2 text-sm font-semibold self-start transition-opacity hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-offset-1"
+        >
+          Add
+        </button>
+      </div>
+
+      <!-- Category list (delete buttons added by JS) -->
+      <ul id="category-list" class="space-y-2">
+        <!-- Populated by JS -->
+      </ul>
+    </section>
+
+    <!-- ----------------------------------------------------------
+         BUDGET INPUT
+         ---------------------------------------------------------- -->
+    <section id="budget-section" aria-label="Monthly budget settings">
+      <h2 class="text-base font-semibold mb-3">Set Monthly Budget</h2>
+
+      <div class="flex gap-2">
+        <div class="flex flex-col gap-1 flex-1">
+          <label for="input-budget-amount" class="text-xs font-medium opacity-70">
+            Budget for <span id="budget-month-label">this month</span> (IDR)
+          </label>
+          <input
+            type="number"
+            id="input-budget-amount"
+            placeholder="e.g. 5000000"
+            min="1"
+            class="form-input rounded-lg px-3 py-2 text-sm border focus:outline-none focus:ring-2"
+          />
+          <span
+            id="error-budget"
+            class="text-xs text-red-500 hidden"
+            role="alert"
+            aria-live="polite"
+          ></span>
+        </div>
+        <button
+          id="btn-update-budget"
+          class="btn-primary rounded-lg px-4 py-2 text-sm font-semibold self-start mt-5 transition-opacity hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-offset-1"
+        >
+          Save
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- App JS (loaded after DOM so DOMContentLoaded fires reliably) -->
+  <script src="js/app.js"></script>
+</body>
+</html>

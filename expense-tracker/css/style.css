@@ -1,0 +1,240 @@
+/* =============================================================
+   CSS Theme Variables — light (default) and dark overrides
+   ============================================================= */
+
+:root {
+  --bg-primary: #f9fafb;
+  --bg-secondary: #ffffff;
+  --text-primary: #1f2937;
+  --text-secondary: #6b7280;
+  --card-bg: #ffffff;
+  --card-border: #e5e7eb;
+  --header-bg: #ffffff;
+  --input-bg: #ffffff;
+  --input-border: #d1d5db;
+  --btn-primary-bg: #3b82f6;
+  --btn-primary-text: #ffffff;
+  --warning-bg: #fef3c7;
+  --warning-text: #92400e;
+  --danger-bg: #fee2e2;
+  --danger-text: #991b1b;
+}
+
+[data-theme="dark"] {
+  --bg-primary: #111827;
+  --bg-secondary: #1f2937;
+  --text-primary: #f9fafb;
+  --text-secondary: #9ca3af;
+  --card-bg: #1f2937;
+  --card-border: #374151;
+  --header-bg: #1f2937;
+  --input-bg: #374151;
+  --input-border: #4b5563;
+  --btn-primary-bg: #3b82f6;
+  --btn-primary-text: #ffffff;
+  --warning-bg: #78350f;
+  --warning-text: #fde68a;
+  --danger-bg: #7f1d1d;
+  --danger-text: #fecaca;
+}
+
+/* =============================================================
+   Base / Reset
+   ============================================================= */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  /* Mobile-first: single-column, full-width */
+  min-width: 320px;
+}
+
+/* =============================================================
+   Shared component classes referenced in index.html
+   ============================================================= */
+
+#app-header {
+  background-color: var(--header-bg);
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--card-border);
+}
+
+.overview-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--card-border);
+  color: var(--text-primary);
+}
+
+.overview-card .card-label {
+  color: var(--text-secondary);
+}
+
+/* Warning state: balance overdrawn */
+.overview-card.card-warning {
+  background-color: var(--danger-bg);
+  border-color: var(--danger-text);
+  color: var(--danger-text);
+}
+
+.overview-card.card-warning .card-label {
+  color: var(--danger-text);
+  opacity: 0.8;
+}
+
+/* Utilization warning indicator text */
+#utilization-warning {
+  color: var(--warning-text);
+}
+
+/* =============================================================
+   Form inputs
+   ============================================================= */
+
+.form-input {
+  background-color: var(--input-bg);
+  color: var(--text-primary);
+  border-color: var(--input-border);
+  width: 100%;
+}
+
+.form-input::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.7;
+}
+
+.form-input:focus {
+  border-color: var(--btn-primary-bg);
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.3);
+  outline: none;
+}
+
+/* =============================================================
+   Buttons
+   ============================================================= */
+
+.btn-primary {
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  opacity: 0.88;
+}
+
+.btn-danger {
+  background-color: transparent;
+  color: #ef4444;
+  border: 1px solid #ef4444;
+  border-radius: 0.375rem;
+  padding: 0.125rem 0.5rem;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.btn-danger:hover {
+  background-color: #ef4444;
+  color: #ffffff;
+}
+
+/* =============================================================
+   Transaction list items
+   ============================================================= */
+
+.transaction-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  background-color: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+}
+
+.transaction-item .transaction-name {
+  font-weight: 600;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.transaction-item .transaction-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.category-badge {
+  display: inline-block;
+  padding: 0.125rem 0.5rem;
+  border-radius: 9999px;
+  background-color: var(--input-border);
+  color: var(--text-primary);
+  font-size: 0.7rem;
+  font-weight: 500;
+}
+
+.transaction-amount {
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+/* =============================================================
+   Category list items
+   ============================================================= */
+
+.category-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  background-color: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+}
+
+/* =============================================================
+   Chart section
+   ============================================================= */
+
+#spending-chart {
+  /* Constrain canvas so it doesn't overflow on small screens */
+  max-height: 280px;
+}
+
+/* =============================================================
+   Responsive breakpoint — 768px and above
+   ============================================================= */
+
+@media (min-width: 768px) {
+  /* Financial overview already uses sm:grid-cols-3 from Tailwind,
+     additional refinements for wider screens can go here */
+  .transaction-item {
+    padding: 0.875rem 1.25rem;
+  }
+
+  #spending-chart {
+    max-height: 360px;
+  }
+}
