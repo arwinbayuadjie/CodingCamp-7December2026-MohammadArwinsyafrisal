@@ -238,3 +238,18 @@ body {
     max-height: 360px;
   }
 }
+
+/* =============================================================
+   Financial card value — shrink font so full IDR number fits
+   ============================================================= */
+
+#display-total-budget,
+#display-total-expenses,
+#display-remaining-balance {
+  /* Scale from 1.5rem (24px) down to 0.85rem (13.6px) based on container width.
+     At the max cap of Rp 999.999.999.999 (16 chars) this keeps the text on one line
+     inside a ~180px card column without wrapping or overflowing. */
+  font-size: clamp(0.85rem, 2.2vw, 1.5rem);
+  line-height: 1.2;
+  word-break: break-all;   /* hard fallback: break mid-word if clamp still isn't enough */
+}

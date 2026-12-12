@@ -114,9 +114,10 @@ function validateExpenseForm({ name, amount, category, date }) {
   }
 
   // --- amount ---
-  const parsedAmount = Number(amount);
-  if (isNaN(parsedAmount) || parsedAmount <= 0) {
-    errors.amount = 'Amount must be positive';
+  const MAX_AMOUNT = 999_999_999_999_999;
+  const parsedAmount = Math.trunc(Number(amount));
+  if (isNaN(parsedAmount) || parsedAmount <= 0 || parsedAmount > MAX_AMOUNT) {
+    errors.amount = 'Amount must be a whole number between 1 and 999,999,999,999,999';
   }
 
   // --- category ---
@@ -171,12 +172,16 @@ function getBudget(monthKey) {
 function updateBudget(monthKey, amount) {
   const errorEl = document.getElementById('error-budget');
 
-  if (typeof amount !== 'number' || isNaN(amount) || amount <= 0) {
+  const MAX_BUDGET = 999_999_999_999_999;
+  const wholeAmount = Math.trunc(amount);
+  if (typeof amount !== 'number' || isNaN(wholeAmount) || wholeAmount <= 0 || wholeAmount > MAX_BUDGET) {
     if (errorEl) {
-      errorEl.textContent = 'Amount must be a positive number.';
+      errorEl.textContent = 'Budget must be a whole number between 1 and 999,999,999,999,999';
+      errorEl.classList.remove('hidden');
     }
     return false;
   }
+  amount = wholeAmount;
 
   // Clear any previous error
   if (errorEl) {
@@ -448,6 +453,7 @@ function formatCurrency(amount) {
   return new Intl.NumberFormat('id-ID', {
     style: 'currency',
     currency: 'IDR',
+    maximumFractionDigits: 0,
   }).format(amount);
 }
 
